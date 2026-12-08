@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_macros.html" import card %}
+{% block body %}
+<section class="hero"><div class="wrap"><div>
+<h1>{{ S.hero_title }}</h1><p class="lead">{{ S.hero_text }}</p>
+<div class="row"><a class="btn red" href="{{ S.hero_cta1_url }}">{{ S.hero_cta1_label }}</a><a class="btn yellow" href="{{ S.hero_cta2_url }}">{{ S.hero_cta2_label }}</a></div></div>
+<div><div class="stat"><strong>{{ n_products }}</strong>group products open for expressions of interest, with more added as approved.</div>
+<div class="stat"><strong>{{ n_polls }}</strong>location {{ 'poll is' if n_polls == 1 else 'polls are' }} open for your vote.</div></div></div></section>
+{% for s in sections %}
+{% if s == 'streams' %}<section class="block"><div class="wrap"><h2>Our business streams</h2>
+{% if all_products %}<div class="grid">{% for p in all_products %}{{ card(p, false) }}{% endfor %}</div>{% else %}<div class="dashed">Products will appear here once published.</div>{% endif %}</div></section>
+{% elif s == 'how' %}<section class="block alt"><div class="wrap"><h2>How it works</h2><div class="grid">
+<div class="card"><h3>1. Choose a product</h3><p>Pick the group that suits you and register your interest.</p></div>
+<div class="card"><h3>2. Groups form</h3><p>Once enough people in an area register, the group moves to forming.</p></div>
+<div class="card"><h3>3. Agreements first</h3><p>Written agreements and legal checks come before anyone contributes.</p></div>
+<div class="card"><h3>4. 12-month cycle</h3><p>Groups run a fixed 12-month contribution cycle. Nothing is guaranteed.</p></div></div>
+<p><a class="btn" href="/how-it-works">Read the details</a></p></div></section>
+{% elif s == 'featured' %}<section class="block"><div class="wrap"><h2>Featured products</h2>
+{% if feats %}<div class="grid">{% for p in feats %}{{ card(p) }}{% endfor %}</div>{% else %}<div class="dashed">No featured products yet.</div>{% endif %}
+<p><a class="btn" href="/products">See all products</a></p></div></section>
+{% elif s == 'polls' %}<section class="block alt"><div class="wrap"><h2>Vote for your town</h2>
+{% if polls %}<div class="grid">{% for p in polls %}<article class="card"><span class="chip">{{ p.kind }} poll</span><h3>{{ p.title }}</h3><p>{{ p.description }}</p><div class="actions"><a class="btn sm yellow" href="/polls/{{ p.id }}">Open poll</a></div></article>{% endfor %}</div>
+{% else %}<div class="dashed">No polls are open right now. Check back soon.</div>{% endif %}<p class="note">Polls are indicative only and are not a promise that a project will be placed in the winning town.</p></div></section>
+{% elif s == 'location' %}<section class="block"><div class="wrap two"><div><h2>Where are groups proposed?</h2><p>See provinces and towns with proposed projects, and tell us where you would like a group.</p>
+<div class="row"><a class="btn" href="/locations">View locations</a><a class="btn red" href="/apply">Register interest</a></div></div>
+<div>{% if provs %}<ul>{% for p in provs %}<li><strong>{{ p.name }}</strong>: {{ p.n }} proposed {{ 'location' if p.n == 1 else 'locations' }}</li>{% endfor %}</ul>{% else %}<div class="dashed">Locations will be listed here as they are approved.</div>{% endif %}</div></div></section>
+{% endif %}{% endfor %}{% endblock %}

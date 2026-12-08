@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<section class="block"><div class="wrap"><h1>Downloads</h1>
+<form class="filters" method="get"><div><label for="c">Category</label><select id="c" name="category"><option value="">All</option>{% for c in cats %}<option {{ 'selected' if cat==c }}>{{ c }}</option>{% endfor %}</select></div><button class="btn sm">Filter</button></form>
+{% if docs %}<div class="scroll"><table><thead><tr><th>Document</th><th>Category</th><th>Product</th><th>Version</th><th>Date</th></tr></thead><tbody>{% for d in docs %}
+<tr><td><a href="/files/{{ d.id }}"><strong>{{ d.title }}</strong></a>{% if d.description %}<br><span class="note">{{ d.description }}</span>{% endif %}</td><td>{{ d.category }}</td><td>{{ d.product_name or '–' }}</td><td>{{ d.version }}</td><td>{{ d.pub_date }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="dashed">No public documents have been published yet.</div>{% endif %}</div></section>{% endblock %}

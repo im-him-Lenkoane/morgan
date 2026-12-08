@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<section class="block"><div class="wrap prose"><h1>{{ p.title }}</h1>{{ p.body|rich }}
+{% if faqs %}<h2>Frequently asked questions</h2>{% for f in faqs %}<details><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>{% endfor %}{% endif %}
+{% if p.slug == 'how-it-works' %}<p><a class="btn red" href="/apply">Register interest</a></p>{% endif %}</div></section>{% endblock %}

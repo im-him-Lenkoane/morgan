@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<section class="block"><div class="wrap prose"><p><a href="/updates">← All updates</a></p><h1>{{ n.title }}</h1><p class="note">{{ (n.publish_at or n.created)[:10] }}</p>{{ n.body|rich }}</div></section>{% endblock %}

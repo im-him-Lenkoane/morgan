@@ -1,0 +1,7 @@
+{% macro card(p, full=true) %}
+<article class="card"><div class="row" style="gap:8px"><span class="chip plain">{{ p.category }}</span><span class="chip">{{ p.status }}</span></div>
+<h3><a href="/products/{{ p.slug }}" style="text-decoration:none">{{ p.name }}</a></h3><p>{{ p.summary }}</p>
+{% if full %}<dl class="figs"><dt>Group size</dt><dd>{{ p.members }} members</dd><dt>Monthly per person</dt><dd>{{ p.monthly|rand }}</dd><dt>Term</dt><dd>{{ p.term }} months</dd>
+<dt>Total per person</dt><dd>{{ p.total_pp|rand }}</dd><dt>Group target</dt><dd>{{ p.group_target|rand }}</dd></dl><p class="note">Proposed contribution structure, subject to legal and financial approval.</p>{% endif %}
+<div class="actions row"><a class="btn sm" href="/products/{{ p.slug }}">Details</a><a class="btn sm yellow" href="/apply?product={{ p.id }}">Register interest</a></div></article>
+{% endmacro %}

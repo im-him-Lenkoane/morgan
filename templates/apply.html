@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}<section class="block"><div class="wrap prose"><h1>Register your interest</h1>
+<div class="notice"><strong>Expression of interest only.</strong> Applications are subject to approval. Approval to proceed is not membership, and this website does not collect any money.</div>
+<form method="post" novalidate>{{ csrf() }}<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+<label for="product">Product</label><select id="product" name="product" required><option value="">Choose…</option>{% for p in prods %}<option value="{{ p.id }}" {{ 'selected' if form.get('product')|string == p.id|string }}>{{ p.name }} – {{ p.monthly|rand }}/month (proposed)</option>{% endfor %}</select>
+<label for="fn">Full name</label><input id="fn" name="full_name" value="{{ form.get('full_name','') }}" required autocomplete="name">
+<label for="em">Email</label><input id="em" type="email" name="email" value="{{ form.get('email','') }}" required autocomplete="email">
+<label for="ph">Cell phone</label><input id="ph" type="tel" name="phone" value="{{ form.get('phone','') }}" required autocomplete="tel">
+<label for="pr">Province</label><select id="pr" name="province" required><option value="">Choose…</option>{% for p in provs %}<option {{ 'selected' if form.get('province')==p }}>{{ p }}</option>{% endfor %}</select>
+<label for="tw">Town</label><input id="tw" name="town" value="{{ form.get('town','') }}" required>
+<label for="pl">Preferred location for the group (optional)</label><input id="pl" name="preferred_location" value="{{ form.get('preferred_location','') }}">
+<label for="ms">Anything you would like us to know (optional)</label><textarea id="ms" name="message" maxlength="1000">{{ form.get('message','') }}</textarea>
+<div class="check"><input type="checkbox" id="d1" name="d1" {{ 'checked' if form.get('d1') }}><label for="d1" style="margin:0;font-weight:500">I understand this is an expression of interest only and is subject to approval.</label></div>
+<div class="check"><input type="checkbox" id="d2" name="d2" {{ 'checked' if form.get('d2') }}><label for="d2" style="margin:0;font-weight:500">I understand no money is being collected and nothing is guaranteed.</label></div>
+<div class="check"><input type="checkbox" id="d3" name="d3" {{ 'checked' if form.get('d3') }}><label for="d3" style="margin:0;font-weight:500">The details I have given are correct.</label></div>
+<div class="check"><input type="checkbox" id="cs" name="consent" {{ 'checked' if form.get('consent') }}><label for="cs" style="margin:0;font-weight:500">I consent to M26 processing my details to handle this application, as set out in the <a href="/privacy" target="_blank">privacy notice</a>.</label></div>
+<p><button class="btn red">Submit application</button></p></form></div></section>{% endblock %}

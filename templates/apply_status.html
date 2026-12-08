@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<section class="block"><div class="wrap prose"><h1>Check your application</h1>
+<form method="post" class="card">{{ csrf() }}<label for="r">Reference number</label><input id="r" name="ref" required placeholder="M26-2026-XXXXXX"><label for="e">Email used on the application</label><input id="e" type="email" name="email" required><p><button class="btn red">Check</button></p></form>
+{% if a %}<div class="stat" style="margin-top:22px"><strong style="font-size:1.8rem">{{ a.status }}</strong>Application {{ a.ref }}, submitted {{ a.created[:10] }}.</div><p class="note">Approval to proceed is not final membership and is not permission to pay any money.</p>{% endif %}</div></section>{% endblock %}

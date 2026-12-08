@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import card %}{% block body %}<section class="block"><div class="wrap"><h1>Products</h1>
+<p class="note">All figures are a proposed contribution structure, not final legal terms.</p>
+<form class="filters" method="get"><div><label for="c">Category</label><select id="c" name="category"><option value="">All</option>{% for c in cats %}<option {{ 'selected' if f.category==c }}>{{ c }}</option>{% endfor %}</select></div>
+<div><label for="s">Status</label><select id="s" name="status"><option value="">All</option>{% for s in STATUSES %}<option {{ 'selected' if f.status==s }}>{{ s }}</option>{% endfor %}</select></div>
+<div><label for="p">Province</label><select id="p" name="province"><option value="">All</option>{% for p in provinces %}<option {{ 'selected' if f.province==p.name }}>{{ p.name }}</option>{% endfor %}</select></div>
+<button class="btn sm">Filter</button><a class="btn sm" href="/products">Reset</a></form>
+{% if items %}<div class="grid">{% for p in items %}{{ card(p) }}{% endfor %}</div>{% else %}<div class="dashed">No products match those filters.</div>{% endif %}</div></section>{% endblock %}

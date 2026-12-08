@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ seo.title }}{% if seo.title != S.site_name %} – {{ S.site_name }}{% endif %}</title>
+{% if seo.desc %}<meta name="description" content="{{ seo.desc }}">{% endif %}
+<link rel="canonical" href="{{ seo.canonical }}">{% if seo.noindex %}<meta name="robots" content="noindex,nofollow">{% endif %}
+<meta property="og:title" content="{{ seo.title }}"><meta property="og:type" content="website">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/m26.css') }}">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+{% if S.banner_text %}<div class="banner" role="note">{{ S.banner_text }}</div>{% endif %}
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/" aria-label="{{ S.site_name }} home"><img src="{{ url_for('static', filename='img/logo.svg') }}" alt="M26 Stockvels logo"></a>
+<nav class="nav" aria-label="Main">
+{% for href,label in [('/', 'Home'), ('/products','Products'), ('/locations','Locations'), ('/polls','Polls'), ('/how-it-works','How it works'), ('/downloads','Downloads'), ('/updates','Updates'), ('/contact','Contact')] %}
+<a href="{{ href }}" {% if request.path == href %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+<a class="btn" href="/login">Login</a><a class="btn red" href="/apply" style="color:#fff">Apply</a>
+</nav></div></header>
+<main id="main">{% with m = get_flashed_messages(with_categories=true) %}{% if m %}<div class="wrap">{% for c,t in m %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block body %}{% endblock %}</main>
+<footer class="site-foot"><div class="wrap"><div class="fgrid">
+<div><h4>{{ S.site_name }}</h4><p>{{ S.tagline }}</p>{% if S.contact_email %}<p>{{ S.contact_email }}{% if S.contact_phone %}<br>{{ S.contact_phone }}{% endif %}{% if S.contact_address %}<br>{{ S.contact_address }}{% endif %}</p>{% endif %}</div>
+<div><h4>Learn</h4><a href="/about">About</a><a href="/how-it-works">How it works</a><a href="/products">Products</a><a href="/locations">Locations</a></div>
+<div><h4>Take part</h4><a href="/apply">Register interest</a><a href="/apply/status">Check application</a><a href="/polls">Polls</a><a href="/login">Member login</a></div>
+<div><h4>Information</h4><a href="/downloads">Downloads</a><a href="/updates">Updates</a><a href="/contact">Contact</a><a href="/privacy">Privacy notice</a><a href="/terms">Terms and disclaimers</a></div></div>
+<p class="legal">© {{ now.year }} {{ S.site_name }}. {{ S.footer_text }} We do not sell personal information.{% if S.privacy_contact %} Privacy contact: {{ S.privacy_contact }}.{% endif %}</p></div></footer>
+</body></html>

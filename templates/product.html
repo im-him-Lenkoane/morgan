@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import card %}{% block body %}<section class="block"><div class="wrap">
+{% if preview %}<div class="notice"><strong>Staff preview.</strong> This product is not publicly visible yet.</div>{% endif %}
+<p><a href="/products">← All products</a></p><div class="row" style="gap:8px"><span class="chip plain">{{ p.category }}</span><span class="chip">{{ p.status }}</span></div>
+<h1>{{ p.name }}</h1><p class="lead">{{ p.summary }}</p>
+<div class="two"><div class="prose">{{ p.description|rich }}
+{% for lbl,val in [('Purpose', p.purpose), ('Who it is for', p.target_participant), ('The business', p.operation), ('Use of funds', p.use_of_funds), ('Eligibility', p.eligibility), ('Fees and conditions', p.fees_conditions)] %}{% if val %}<h3>{{ lbl }}</h3>{{ val|rich }}{% endif %}{% endfor %}
+{% if p.app_open or p.app_close %}<h3>Application dates</h3><p>{% if p.app_open %}Opens {{ p.app_open }}. {% endif %}{% if p.app_close %}Closes {{ p.app_close }}.{% endif %}</p>{% endif %}
+<div class="notice"><strong>Risks and disclaimers.</strong> {{ p.risks }} Nothing here promises returns, dividends, capital recovery, jobs or store openings.</div></div>
+<aside><div class="stat"><dl class="figs"><dt>Group size</dt><dd>{{ p.members }} members</dd><dt>Monthly per person</dt><dd>{{ p.monthly|rand }}</dd><dt>Term</dt><dd>{{ p.term }} months</dd><dt>Total per person</dt><dd>{{ p.total_pp|rand }}</dd><dt>Group target</dt><dd>{{ p.group_target|rand }}</dd></dl>
+<p class="note">Proposed contribution structure and target. Not confirmed legal investment terms or ownership rights.</p><a class="btn red" href="/apply?product={{ p.id }}">Register interest</a></div>
+{% if docs %}<h3 style="margin-top:28px">Downloads</h3>{% for d in docs %}<p><a href="/files/{{ d.id }}"><strong>{{ d.title }}</strong></a><br><span class="note">{{ d.category }} · v{{ d.version }} · {{ d.pub_date }}{% if d.description %} · {{ d.description }}{% endif %}</span></p>{% endfor %}{% endif %}
+{% if locs %}<h3 style="margin-top:28px">Proposed locations</h3><ul>{% for l in locs %}<li>{{ l.town }}, {{ l.province }} <span class="chip plain">{{ l.project_status }}</span></li>{% endfor %}</ul>{% endif %}</aside></div>
+{% if faqs %}<h2 style="margin-top:36px">Questions</h2>{% for f in faqs %}<details><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>{% endfor %}{% endif %}
+{% if p.contact_route %}<p class="note">Contact: {{ p.contact_route }}</p>{% endif %}
+{% if related %}<h2 style="margin-top:36px">Related products</h2><div class="grid">{% for r in related %}{{ card(r, false) }}{% endfor %}</div>{% endif %}</div></section>{% endblock %}
