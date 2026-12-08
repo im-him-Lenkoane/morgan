@@ -1,0 +1,3 @@
+{% extends "admin/base.html" %}{% block body %}<h1>{{ p.title }} – results</h1><p>{{ total }} confirmed votes · {{ unconfirmed }} unconfirmed · public results mode: <strong>{{ p.results_mode }}</strong></p>
+<div class="panel">{% for r in res %}<p><strong>{{ r.label }}</strong> – {{ r.votes }}{% if total %} ({{ (r.votes*100/total)|round|int }}%){% endif %}</p><div class="bar"><i style="width:{{ (r.votes*100/total)|round|int if total else 0 }}%"></i></div>{% else %}<p>No approved options.</p>{% endfor %}</div>
+{% if pending %}<div class="panel"><h3>Nominations awaiting moderation</h3>{% for o in pending %}<p>{{ o.label }} <a class="btn sm" href="{{ url_for('admin.entity_edit', ent='poll_options', rid=o.id) }}">Review</a></p>{% endfor %}</div>{% endif %}{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}{% block body %}<h1>{{ 'Edit document' if d else 'Upload document' }}</h1><div class="panel"><form method="post" {% if not d %}enctype="multipart/form-data"{% endif %}>{{ csrf() }}
+<label for="t">Title *</label><input id="t" name="title" value="{{ d.title if d else '' }}" required>
+<label for="de">Description</label><input id="de" name="description" value="{{ d.description if d and d.description else '' }}">
+<label for="pi">Product (blank = general download)</label><select id="pi" name="product_id">{% for v,l in prods %}<option value="{{ v }}" {{ 'selected' if d and d.product_id|string == v|string }}>{{ l }}</option>{% endfor %}</select>
+<label for="ca">Category</label><select id="ca" name="category">{% for c in cats %}<option {{ 'selected' if d and d.category == c }}>{{ c }}</option>{% endfor %}</select>
+<label for="ac">Access level</label><select id="ac" name="access"><option value="public" {{ 'selected' if d and d.access=='public' }}>Public</option><option value="member" {{ 'selected' if d and d.access=='member' }}>Member only (not shown publicly)</option></select>
+<label for="pd">Publication date (YYYY-MM-DD)</label><input id="pd" name="pub_date" value="{{ d.pub_date if d else '' }}">
+{% if not d %}<label for="v">Version</label><input id="v" name="version" value="1.0"><label for="f">File (pdf, docx, xlsx, pptx, png, jpg, txt – max 16 MB)</label><input id="f" type="file" name="file" required>{% endif %}
+<div class="check"><input type="checkbox" id="pb" name="published" {{ 'checked' if d and d.published }}><label for="pb" style="margin:0">Published</label></div>
+<p class="row"><button class="btn red">Save</button><a class="btn" href="{{ url_for('admin.docs') }}">Cancel</a></p></form></div>
+{% if d %}<div class="panel"><h2>Replace with a new version</h2><form method="post" action="{{ url_for('admin.doc_replace', did=d.id) }}" enctype="multipart/form-data">{{ csrf() }}<label for="nv">New version number</label><input id="nv" name="version" required><label for="nf">New file</label><input id="nf" type="file" name="file" required><p><button class="btn yellow">Upload new version</button></p></form></div>
+<div class="panel"><h2>Version history</h2><table><tr><th>Version</th><th>File</th><th>Uploaded</th><th>Current</th></tr>{% for h in hist %}<tr><td>v{{ h.version }}</td><td><a href="/files/{{ h.id }}">{{ h.filename }}</a></td><td>{{ h.created }}</td><td>{{ 'Yes' if h.is_current else '' }}</td></tr>{% endfor %}</table></div>{% endif %}{% endblock %}

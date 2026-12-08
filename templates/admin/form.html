@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}{% block body %}<h1>{{ 'Edit' if rid else 'New' }} – {{ e.title }}</h1><div class="panel"><form method="post">{{ csrf() }}
+{% for f in fields %}{% set v = form.get(f.name) %}
+{% if f.type == 'bool' %}<div class="check"><input type="checkbox" id="{{ f.name }}" name="{{ f.name }}" {{ 'checked' if v }}><label for="{{ f.name }}" style="margin:0">{{ f.label }}</label></div>
+{% else %}<label for="{{ f.name }}">{{ f.label }}{{ ' *' if f.req }}</label>
+{% if f.type == 'textarea' %}<textarea id="{{ f.name }}" name="{{ f.name }}" style="min-height:{{ 200 if f.name in ('body','description') else 90 }}px">{{ v or '' }}</textarea>
+{% elif f.type == 'select' %}<select id="{{ f.name }}" name="{{ f.name }}">{% for val,lab in options(f) %}<option value="{{ val }}" {{ 'selected' if v|string == val|string }}>{{ lab }}</option>{% endfor %}</select>
+{% elif f.type == 'int' %}<input id="{{ f.name }}" name="{{ f.name }}" type="number" value="{{ v if v is not none else '' }}">
+{% elif f.type == 'password' %}<input id="{{ f.name }}" name="{{ f.name }}" type="password" autocomplete="new-password">
+{% else %}<input id="{{ f.name }}" name="{{ f.name }}" value="{{ v or '' }}">{% endif %}{% endif %}
+{% if f.help %}<div class="help">{{ f.help }}</div>{% endif %}{% endfor %}
+<p class="row"><button class="btn red">Save</button><a class="btn" href="{{ url_for('admin.entity_list', ent=ent) }}">Cancel</a></p></form></div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}{% block body %}<div class="row"><h1>{{ e.title }}</h1><a class="btn sm red" href="{{ url_for('admin.entity_edit', ent=ent, **({'poll_id': request.args.get('poll_id')} if request.args.get('poll_id') else {})) }}">+ New</a></div>
+<div class="scroll"><table><thead><tr>{% for c in e.cols %}<th>{{ c.replace('_',' ') }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for r in rows %}<tr>{% for c in e.cols %}<td>{{ r[c] if r[c] is not none else '' }}</td>{% endfor %}<td style="white-space:nowrap">
+<a class="btn sm" href="{{ url_for('admin.entity_edit', ent=ent, rid=r['id']) }}">Edit</a>
+{% if ent == 'products' %}<a class="btn sm" href="/products/{{ r['slug'] }}?preview=1" target="_blank">Preview</a>{% endif %}
+{% if ent == 'polls' %}<a class="btn sm" href="{{ url_for('admin.poll_results', pid=r['id']) }}">Results</a><a class="btn sm" href="{{ url_for('admin.entity_list', ent='poll_options', poll_id=r['id']) }}">Options</a>{% endif %}
+{% if e.deletable %}<form method="post" action="{{ url_for('admin.entity_delete', ent=ent, rid=r['id']) }}" style="display:inline">{{ csrf() }}<button class="btn sm danger">Delete</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="{{ e.cols|length + 1 }}">Nothing here yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
