@@ -34,6 +34,7 @@ body{background:#dededc}
 .tile b{font-size:40px}
 .preview{max-height:180px;border-radius:14px;margin-bottom:12px}
 .login{width:100%;max-width:400px}.login img{display:block;background:#111;border-radius:16px;padding:12px;height:110px;margin:auto}
+button.who{border:0;background:none;color:#fff;font:inherit;width:100%;cursor:pointer}
 @media (min-width:820px){
   .adm aside{flex:0 0 240px}
   .adm main{flex:1 1 0}

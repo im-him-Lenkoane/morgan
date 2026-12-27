@@ -7,12 +7,12 @@ const of = kind => items.filter(i => i.kind === kind);
 const text = slug => items.find(i => i.kind === 'page' && i.slug === slug) || { title: '', body: '' };
 const pic = i => el('img', { src: safeUrl(i.image_url) || 'placeholder.svg', alt: safeUrl(i.image_url) ? i.title : '' });
 const section = (label, title, ...kids) => el('section', {}, div('label', el('span', {}, '// ' + label)), el('h2', {}, title), kids);
-const url = i => 'item.html?id=' + i.id;
+const url = i => 'item?id=' + i.id;
 const card = (i, n) => el('article', { className: 'card' }, div('media', pic(i), el('span', { className: 'badge' }, String(n + 1).padStart(2, '0'))), el('h3', {}, i.title), el('p', {}, i.summary || i.category), link(url(i), 'Explore', 'more'));
 const work = i => el('a', { href: url(i), className: 'work' }, pic(i), el('span', { className: 'badge' }, i.category || 'Morgan26'), div('caption', el('h3', {}, i.title), el('p', {}, i.summary)));
 const grid = (list, fn = card) => div('grid', list.map(fn));
 const hero = (i, small, ...actions) => div('hero' + (small ? ' small' : ''), pic(i), div('shade', el('span', { className: 'pill' }, i.category || 'Morgan26 (Pty) Ltd'), el('h1', {}, i.title), el('p', {}, i.kind === 'page' ? i.body : i.summary), actions));
-const cta = () => div('cta', el('span', { className: 'pill' }, 'Ready to talk?'), el('h2', {}, 'Let’s build a place to live'), el('p', {}, 'Ask us about our developments, management services or student accommodation.'), link('contact.html', 'Send an enquiry', 'btn light'), link('services.html', 'View our services', 'btn ghost'));
+const cta = () => div('cta', el('span', { className: 'pill' }, 'Ready to talk?'), el('h2', {}, 'Let’s build a place to live'), el('p', {}, 'Ask us about our developments, management services or student accommodation.'), link('contact', 'Send an enquiry', 'btn light'), link('services', 'View our services', 'btn ghost'));
 const faqs = () => of('faq').length && section('Questions', 'What people ask us', of('faq').map(f => el('details', {}, el('summary', {}, f.title), el('p', { className: 'body' }, f.body))));
 
 function menu() {
@@ -25,9 +25,9 @@ function menu() {
   };
   const close = el('button', { type: 'button', className: 'close', ariaLabel: 'Close menu' }, '\u00d7');
   const nav = el('nav', { hidden: true }, div('row title', close, el('strong', {}, 'EXPLORE')),
-    group('portfolio.html', 'Portfolio', 'portfolio'), group('projects.html', 'Projects', 'project'), group('services.html', 'Services', 'service'),
-    div('sub', el('strong', {}, 'MORE FROM M26'), [['index.html', 'Home'], ['about.html', 'About'], ['staff.html', 'Meet the staff'], ['careers.html', 'Careers'], ['contact.html', 'Contact us']].map(([h, t]) => link(h, t))),
-    div('navfoot', link('contact.html', 'Send an enquiry', 'btn')));
+    group('portfolio', 'Portfolio', 'portfolio'), group('projects', 'Projects', 'project'), group('services', 'Services', 'service'),
+    div('sub', el('strong', {}, 'MORE FROM M26'), [['/', 'Home'], ['about', 'About'], ['staff', 'Meet the staff'], ['careers', 'Careers'], ['contact', 'Contact us']].map(([h, t]) => link(h, t))),
+    div('navfoot', link('contact', 'Send an enquiry', 'btn')));
   close.onclick = () => { nav.hidden = true; };
   return nav;
 }
@@ -58,10 +58,10 @@ function contactForm() {
 function content() {
   if (page === 'home') {
     const stats = [[of('portfolio').length, 'Developments'], [of('service').length, 'Services'], [of('project').length, 'Programmes']];
-    return [hero(text('home'), false, link('services.html', 'Explore our services', 'btn light'), link('contact.html', 'Send an enquiry', 'btn ghost'), div('chips', ['Planning', 'Building', 'Managing'].map(t => el('span', {}, t)))),
-      section('Who we are', 'From bare ground to a managed home', el('p', { className: 'body' }, text('about').body), link('about.html', 'Discover Morgan26', 'btn'), div('stats', stats.map(([n, t]) => div('stat', el('b', {}, String(n)), el('span', {}, t))))),
-      section('What we do', 'Development and management under one roof', grid(of('service').slice(0, 3)), link('services.html', 'All services', 'btn')),
-      section('Portfolio', 'Our developments', grid(of('portfolio').slice(0, 3), work), link('portfolio.html', 'View portfolio', 'btn')),
+    return [hero(text('home'), false, link('services', 'Explore our services', 'btn light'), link('contact', 'Send an enquiry', 'btn ghost'), div('chips', ['Planning', 'Building', 'Managing'].map(t => el('span', {}, t)))),
+      section('Who we are', 'From bare ground to a managed home', el('p', { className: 'body' }, text('about').body), link('about', 'Discover Morgan26', 'btn'), div('stats', stats.map(([n, t]) => div('stat', el('b', {}, String(n)), el('span', {}, t))))),
+      section('What we do', 'Development and management under one roof', grid(of('service').slice(0, 3)), link('services', 'All services', 'btn')),
+      section('Portfolio', 'Our developments', grid(of('portfolio').slice(0, 3), work), link('portfolio', 'View portfolio', 'btn')),
       cta()];
   }
   if (LISTS[page]) {
@@ -72,13 +72,13 @@ function content() {
   }
   if (page === 'item') {
     const i = items.find(x => x.id === new URLSearchParams(location.search).get('id') && x.kind !== 'page' && x.kind !== 'faq');
-    if (!i) return section('Sorry', 'This page is no longer available', link('index.html', 'Go home', 'btn'));
+    if (!i) return section('Sorry', 'This page is no longer available', link('/', 'Go home', 'btn'));
     document.title = i.title + ' | Morgan26';
     const more = of(i.kind).filter(x => x !== i).slice(0, 3);
     return [hero(i, true), section('Overview', 'About ' + i.title, el('p', { className: 'body' }, i.body || i.summary),
       div('dark', el('h3', {}, i.kind === 'career' ? 'Interested in this role?' : 'Want to know more?'),
         safeUrl(i.visit_url) && el('a', { href: i.visit_url, className: 'btn light', rel: 'noopener' }, 'Visit ' + i.title),
-        link('contact.html', i.kind === 'career' ? 'Apply or ask' : 'Enquire', 'btn ghost'))),
+        link('contact', i.kind === 'career' ? 'Apply or ask' : 'Enquire', 'btn ghost'))),
       more.length && section('Explore more', 'You may also like', grid(more)), cta()];
   }
   const t = text(page);
@@ -87,17 +87,25 @@ function content() {
 }
 
 (async () => {
-  const { data, error } = await db.from('items').select('*').eq('published', true).order('sort').order('title');
-  items = data || [];
+  let cached, error;
+  try { cached = JSON.parse(sessionStorage.getItem('m26')); } catch {}
+  if (cached && Date.now() - cached.at < 60000) items = cached.items;
+  else {
+    const res = await db.from('items').select('id,kind,slug,title,category,summary,body,image_url,visit_url').eq('published', true).order('sort').order('title').limit(500);
+    error = res.error;
+    items = res.data || (cached ? cached.items : []);
+    if (res.data) try { sessionStorage.setItem('m26', JSON.stringify({ at: Date.now(), items })); } catch {}
+    if (cached) error = null;
+  }
   const nav = menu();
   const burger = el('button', { type: 'button', className: 'burger', ariaLabel: 'Open menu' }, '\u2630');
   burger.onclick = () => { nav.hidden = false; };
   const links = list => div('col', list.map(([h, t]) => link(h, t)));
   document.getElementById('root').replaceChildren(
-    el('header', {}, el('a', { href: 'index.html' }, el('img', { src: 'logo.png', alt: 'Morgan26 (Pty) Ltd' })), burger), nav,
+    el('header', {}, el('a', { href: '/' }, el('img', { src: 'logo.png', alt: 'Morgan26 (Pty) Ltd' })), burger), nav,
     el('main', {}, error ? section('Error', 'The site could not load', el('p', {}, 'Please try again later.')) : content()),
     el('footer', {}, el('h2', {}, 'Building places. Looking after them.'),
-      div('cols', links([['index.html', 'Home'], ['about.html', 'About'], ['portfolio.html', 'Portfolio'], ['projects.html', 'Projects'], ['careers.html', 'Careers'], ['contact.html', 'Contact']]), links(of('service').slice(0, 6).map(s => [url(s), s.title]))),
+      div('cols', links([['/', 'Home'], ['about', 'About'], ['portfolio', 'Portfolio'], ['projects', 'Projects'], ['careers', 'Careers'], ['contact', 'Contact']]), links(of('service').slice(0, 6).map(s => [url(s), s.title]))),
       el('p', { className: 'body' }, text('contact').body), el('p', {}, 'Morgan26 (Pty) Ltd. Registration number: [TO ADD]'),
-      link('terms.html', 'Terms of use'), ' · ', link('privacy.html', 'Privacy notice'), div('mark', 'MORGAN26')));
+      link('terms', 'Terms of use'), ' · ', link('privacy', 'Privacy notice'), div('mark', 'MORGAN26')));
 })();
