@@ -74,8 +74,11 @@ function edit(kind, row = {}) {
 async function start() {
   const { data: { session } } = await db.auth.getSession();
   if (!session) return login();
-  const { data: ok } = await db.rpc('is_admin');
-  if (!ok) { await db.auth.signOut(); return login('This account is not an admin.'); }
+  const { data: ok, error } = await db.rpc('is_admin');
+  if (!ok) {
+    await db.auth.signOut();
+    return login(`Not admin. Email: ${session.user.email}. ID: ${session.user.id}. Project: ${SUPABASE_URL}. Error: ${error ? error.message : 'none'}`);
+  }
   list('portfolio');
 }
 start();
