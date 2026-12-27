@@ -1,5 +1,5 @@
 const root = document.getElementById('root');
-const KINDS = { portfolio: 'Portfolio', project: 'Projects', service: 'Services', staff: 'Staff', career: 'Careers', page: 'Page text', enquiries: 'Enquiries' };
+const KINDS = { portfolio: 'Portfolio', project: 'Projects', service: 'Services', staff: 'Staff', career: 'Careers', page: 'Page text', faq: 'FAQs', enquiries: 'Enquiries' };
 const TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 const button = (text, onclick, cls = 'btn') => el('button', { type: 'button', className: cls, onclick }, text);
 const show = (...kids) => root.replaceChildren(el('main', {}, el('section', {}, kids)));
