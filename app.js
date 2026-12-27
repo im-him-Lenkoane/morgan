@@ -106,6 +106,6 @@ function content() {
     el('main', {}, error ? section('Error', 'The site could not load', el('p', {}, 'Please try again later.')) : content()),
     el('footer', {}, el('h2', {}, 'Building places. Looking after them.'),
       div('cols', links([['/', 'Home'], ['about', 'About'], ['portfolio', 'Portfolio'], ['projects', 'Projects'], ['careers', 'Careers'], ['contact', 'Contact']]), links(of('service').slice(0, 6).map(s => [url(s), s.title]))),
-      el('p', { className: 'body' }, text('contact').body), el('p', {}, 'Morgan26 (Pty) Ltd. Registration number: [TO ADD]'),
+      el('p', { className: 'body' }, text('contact').body), el('p', {}, 'Morgan26 (Pty) Ltd. Registration number:2026/853606/07'),
       link('terms', 'Terms of use'), ' · ', link('privacy', 'Privacy notice'), div('mark', 'MORGAN26')));
 })();
